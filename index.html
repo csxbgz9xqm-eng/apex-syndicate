@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Syndicate | iRacing GT3 Team</title>
+  <meta name="description" content="Apex Syndicate is an iRacing GT3 team featuring driver James Vaughn, race schedule updates, team stats, and an application form to join the roster." />
+  <meta property="og:title" content="Apex Syndicate | iRacing GT3 Team" />
+  <meta property="og:description" content="Join Apex Syndicate. View the GT3 roster, schedule, bio, and team application page." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <style>
+    /* Art direction: elite sim-racing team → dark motorsport atmosphere with restrained RGB edge glow
+       Palette: neutral graphite surfaces with cyan-magenta accent rationale from RGB pit-lane lighting
+       Typography: Cabinet Grotesk + Satoshi for sharp motorsport branding and readable body text
+       Density: balanced */
+    :root, [data-theme="dark"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
+      --text-hero: clamp(3rem, 0.5rem + 7vw, 7rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+      --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+      --radius-sm: 0.375rem; --radius-md: 0.75rem; --radius-lg: 1rem; --radius-xl: 1.5rem; --radius-full: 9999px;
+      --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Cabinet Grotesk', 'Inter', sans-serif;
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+      --color-bg: #06070b;
+      --color-surface: #0d1118;
+      --color-surface-2: #121724;
+      --color-surface-offset: #171d2c;
+      --color-surface-dynamic: #1d2537;
+      --color-divider: rgba(255,255,255,0.08);
+      --color-border: rgba(255,255,255,0.12);
+      --color-text: #f5f7fb;
+      --color-text-muted: #bcc7dc;
+      --color-text-faint: #7f8aa1;
+      --color-text-inverse: #06070b;
+      --color-primary: #48d5ff;
+      --color-primary-hover: #7fe3ff;
+      --color-primary-active: #aeeeff;
+      --color-secondary: #d857ff;
+      --color-accent: #7b61ff;
+      --color-success: #79f2bb;
+      --shadow-sm: 0 8px 24px rgba(0,0,0,0.24);
+      --shadow-md: 0 20px 50px rgba(0,0,0,0.35);
+      --shadow-lg: 0 32px 90px rgba(0,0,0,0.5);
+      --content-default: 1100px;
+      --content-wide: 1320px;
+    }
+    [data-theme="light"] {
+      --color-bg: #edf2ff;
+      --color-surface: #ffffff;
+      --color-surface-2: #f6f8ff;
+      --color-surface-offset: #e9edff;
+      --color-surface-dynamic: #dde5ff;
+      --color-divider: rgba(8,14,28,0.08);
+      --color-border: rgba(8,14,28,0.12);
+      --color-text: #0a1020;
+      --color-text-muted: #42506d;
+      --color-text-faint: #6b7894;
+      --color-text-inverse: #f5f7fb;
+      --shadow-sm: 0 8px 24px rgba(40, 53, 94, 0.1);
+      --shadow-md: 0 20px 50px rgba(40, 53, 94, 0.16);
+      --shadow-lg: 0 32px 90px rgba(40, 53, 94, 0.22);
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme]) {
+        --color-bg: #edf2ff;
+        --color-surface: #ffffff;
+        --color-surface-2: #f6f8ff;
+        --color-surface-offset: #e9edff;
+        --color-surface-dynamic: #dde5ff;
+        --color-divider: rgba(8,14,28,0.08);
+        --color-border: rgba(8,14,28,0.12);
+        --color-text: #0a1020;
+        --color-text-muted: #42506d;
+        --color-text-faint: #6b7894;
+        --color-text-inverse: #f5f7fb;
+      }
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-moz-text-size-adjust:none;-webkit-text-size-adjust:none;text-size-adjust:none;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:6rem}
+    body{min-height:100dvh;line-height:1.6;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:
+      radial-gradient(circle at top left, rgba(72,213,255,0.10), transparent 28%),
+      radial-gradient(circle at top right, rgba(216,87,255,0.10), transparent 24%),
+      linear-gradient(180deg, rgba(123,97,255,0.10), transparent 22%),
+      var(--color-bg)}
+    img,picture,video,svg{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit;color:inherit}
+    button{cursor:pointer;border:none;background:none}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .skip-link{position:absolute;left:var(--space-4);top:-4rem;background:var(--color-primary);color:var(--color-text-inverse);padding:var(--space-3) var(--space-4);border-radius:var(--radius-full);z-index:999}
+    .skip-link:focus{top:var(--space-4)}
+    .site-shell{min-height:100dvh;position:relative;overflow:hidden}
+    .video-backdrop,.slideshow-backdrop{position:fixed;inset:0;z-index:-3;overflow:hidden}
+    .video-backdrop video,.slideshow-slide{width:100%;height:100%;object-fit:cover}
+    .slideshow-backdrop{opacity:0;transition:opacity 400ms ease}
+    body[data-page]:not([data-page="home"]) .slideshow-backdrop{opacity:1}
+    body[data-page]:not([data-page="home"]) .video-backdrop{opacity:0;pointer-events:none}
+    .slideshow-slide{position:absolute;inset:0;opacity:0;transition:opacity 1200ms ease, transform 8s ease;transform:scale(1.04)}
+    .slideshow-slide.is-active{opacity:1;transform:scale(1.0)}
+    .backdrop-overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg, rgba(5,7,11,0.50), rgba(5,7,11,0.90) 65%, rgba(5,7,11,0.98))}
+    [data-theme="light"] .backdrop-overlay{background:linear-gradient(180deg, rgba(237,242,255,0.45), rgba(237,242,255,0.85) 65%, rgba(237,242,255,0.95))}
+    .noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E")}
+    .container{width:min(calc(100% - 2rem), var(--content-default));margin:0 auto}
+    .wide{width:min(calc(100% - 2rem), var(--content-wide));margin:0 auto}
+    .header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--color-bg) 72%, transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--color-divider)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:78px}
+    .brand{display:flex;align-items:center;gap:var(--space-3)}
+    .brand-mark{width:48px;height:48px;padding:0.35rem;border-radius:14px;background:linear-gradient(135deg, rgba(72,213,255,0.18), rgba(216,87,255,0.18));box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 0 32px rgba(72,213,255,0.12)}
+    .brand-copy strong{display:block;font-family:var(--font-display);font-size:var(--text-sm);letter-spacing:0.16em;text-transform:uppercase}
+    .brand-copy span{display:block;font-size:var(--text-xs);letter-spacing:0.18em;text-transform:uppercase;color:var(--color-text-faint)}
+    nav{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;justify-content:flex-end}
+    nav a,.theme-toggle{min-height:44px;padding:0.7rem 1rem;border-radius:var(--radius-full);font-size:var(--text-sm);color:var(--color-text-muted)}
+    nav a.active,nav a:hover,.theme-toggle:hover{background:rgba(255,255,255,0.06);color:var(--color-text)}
+    .theme-toggle{border:1px solid var(--color-border);display:grid;place-items:center;width:44px;padding:0}
+    main{padding-bottom:var(--space-20)}
+    .page{display:none;animation:fadeUp 500ms ease both}
+    .page.active{display:block}
+    .hero{min-height:calc(100dvh - 78px);display:grid;align-items:end;padding:clamp(var(--space-16), 12vw, var(--space-24)) 0 var(--space-16)}
+    .hero-grid{display:grid;grid-template-columns:1.4fr 0.8fr;gap:var(--space-8);align-items:end}
+    .eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);padding:0.55rem 0.9rem;border-radius:var(--radius-full);background:rgba(255,255,255,0.08);border:1px solid var(--color-border);font-size:var(--text-xs);letter-spacing:0.18em;text-transform:uppercase;color:var(--color-text-muted)}
+    .eyebrow::before{content:"";width:0.55rem;height:0.55rem;border-radius:50%;background:linear-gradient(135deg, var(--color-primary), var(--color-secondary));box-shadow:0 0 18px rgba(72,213,255,0.8)}
+    h1,h2,h3{font-family:var(--font-display);line-height:1.04}
+    h1{font-size:var(--text-hero);max-width:10ch;letter-spacing:-0.04em;text-transform:uppercase}
+    .rgb-text{background:linear-gradient(90deg, #ffffff 0%, #9defff 22%, #ffffff 42%, #f0b0ff 70%, #ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(72,213,255,0.18)}
+    .lead{margin-top:var(--space-5);max-width:60ch;color:var(--color-text-muted);font-size:var(--text-lg)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;min-height:48px;padding:0.9rem 1.2rem;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700;letter-spacing:0.04em;text-transform:uppercase}
+    .btn-primary{background:linear-gradient(135deg, var(--color-primary), var(--color-secondary));color:#061019;box-shadow:0 0 32px rgba(72,213,255,0.25)}
+    .btn-secondary{border:1px solid var(--color-border);background:rgba(255,255,255,0.04)}
+    .panel,.card,.stat-card,.schedule-card,.info-card,form{background:color-mix(in srgb, var(--color-surface) 82%, transparent);border:1px solid var(--color-border);box-shadow:var(--shadow-sm);backdrop-filter:blur(12px)}
+    .hero-panel{padding:var(--space-6);border-radius:var(--radius-xl)}
+    .hero-panel h2{font-size:var(--text-lg);margin-bottom:var(--space-4)}
+    .hero-list{display:grid;gap:var(--space-3);list-style:none}
+    .hero-list li{display:flex;justify-content:space-between;gap:var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--color-divider);font-size:var(--text-sm)}
+    .hero-list li:last-child{border-bottom:none;padding-bottom:0}
+    .hero-list span:first-child{color:var(--color-text-faint);text-transform:uppercase;letter-spacing:0.12em;font-size:var(--text-xs)}
+    .section{padding-block:clamp(var(--space-12), 10vw, var(--space-20))}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-6)}
+    .section-head p{max-width:55ch;color:var(--color-text-muted)}
+    .kicker{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:0.22em;color:var(--color-primary);margin-bottom:var(--space-2)}
+    .grid-3,.grid-2{display:grid;gap:var(--space-4)}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card,.stat-card,.schedule-card,.info-card{padding:var(--space-5);border-radius:var(--radius-xl)}
+    .card h3,.stat-card h3,.schedule-card h3,.info-card h3{font-size:var(--text-lg);margin-bottom:var(--space-2)}
+    .card p,.info-card p,.schedule-card p,.stat-card p{color:var(--color-text-muted)}
+    .metric{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1;margin-bottom:var(--space-2)}
+    .pill-row{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+    .pill{padding:0.55rem 0.85rem;border-radius:var(--radius-full);background:rgba(255,255,255,0.06);border:1px solid var(--color-border);font-size:var(--text-xs);letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-muted)}
+    .about-layout{display:grid;grid-template-columns:1.1fr 0.9fr;gap:var(--space-6)}
+    .logo-lockup{padding:var(--space-6);border-radius:var(--radius-xl);display:grid;place-items:center;min-height:340px;background:radial-gradient(circle at center, rgba(72,213,255,0.18), rgba(123,97,255,0.06) 38%, transparent 65%), color-mix(in srgb, var(--color-surface-2) 90%, transparent);border:1px solid var(--color-border);box-shadow:inset 0 0 80px rgba(255,255,255,0.02), var(--shadow-md)}
+    .logo-stack{display:grid;justify-items:center;gap:var(--space-4)}
+    .logo-stack .wordmark{font-family:var(--font-display);font-size:clamp(2rem, 1rem + 4vw, 4.25rem);text-transform:uppercase;letter-spacing:0.15em}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
+    .driver-card{display:grid;grid-template-columns:240px 1fr;gap:var(--space-5);align-items:stretch}
+    .driver-portrait{border-radius:calc(var(--radius-xl) - var(--space-1));min-height:100%;background:linear-gradient(180deg, rgba(72,213,255,0.14), rgba(216,87,255,0.1)), url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80') center/cover}
+    .driver-meta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-4)}
+    .driver-meta dt{font-size:var(--text-xs);letter-spacing:0.16em;text-transform:uppercase;color:var(--color-text-faint)}
+    .driver-meta dd{font-size:var(--text-base);font-weight:700}
+    .schedule-list{display:grid;gap:var(--space-4)}
+    .schedule-card{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:var(--space-4)}
+    .schedule-date{display:grid;gap:0.15rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--color-primary);font-size:var(--text-xs)}
+    .schedule-date strong{font-family:var(--font-display);font-size:var(--text-xl);letter-spacing:-0.03em;color:var(--color-text)}
+    .status{padding:0.65rem 0.9rem;border-radius:var(--radius-full);font-size:var(--text-xs);letter-spacing:0.16em;text-transform:uppercase;background:rgba(121,242,187,0.12);border:1px solid rgba(121,242,187,0.24);color:var(--color-success)}
+    form{padding:var(--space-6);border-radius:var(--radius-xl)}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+    .field{display:grid;gap:var(--space-2)}
+    .field.full{grid-column:1 / -1}
+    label{font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;color:var(--color-text-faint)}
+    input,select,textarea{width:100%;border:1px solid var(--color-border);background:rgba(255,255,255,0.05);padding:0.95rem 1rem;border-radius:var(--radius-md)}
+    textarea{min-height:150px;resize:vertical}
+    .form-note{margin-top:var(--space-4);font-size:var(--text-sm);color:var(--color-text-muted)}
+    .footer{padding:var(--space-8) 0 var(--space-10);border-top:1px solid var(--color-divider);color:var(--color-text-faint)}
+    .footer-inner{display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+    .fade-line{height:1px;background:linear-gradient(90deg, transparent, rgba(72,213,255,0.65), rgba(216,87,255,0.65), transparent);margin:var(--space-8) 0}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @media (max-width: 980px){
+      .hero-grid,.about-layout,.driver-card,.grid-3,.grid-2,.stats-grid,.schedule-card,.form-grid{grid-template-columns:1fr}
+      .schedule-card{align-items:start}
+      .hero{min-height:auto;padding-top:var(--space-16)}
+      h1{max-width:12ch}
+      .driver-portrait{min-height:320px}
+      .header-inner{flex-direction:column;align-items:flex-start;padding-block:var(--space-3)}
+      nav{width:100%;justify-content:flex-start}
+    }
+    @media (max-width: 640px){
+      .container,.wide{width:min(calc(100% - 1.2rem), var(--content-wide))}
+      .hero-actions,.section-head,.footer-inner{flex-direction:column;align-items:flex-start}
+      nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+      nav a{padding-inline:0.7rem;text-align:center}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
+      .slideshow-slide{transform:none}
+    }
+  </style>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <div class="video-backdrop" aria-hidden="true">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-racing-through-a-modern-city-at-night-34590-large.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="slideshow-backdrop" aria-hidden="true">
+      <img class="slideshow-slide is-active" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80" alt="" />
+      <img class="slideshow-slide" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80" alt="" />
+      <img class="slideshow-slide" src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1600&q=80" alt="" />
+      <img class="slideshow-slide" src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1600&q=80" alt="" />
+    </div>
+    <div class="backdrop-overlay"></div>
+    <div class="noise"></div>
+
+    <header class="header">
+      <div class="container header-inner">
+        <a class="brand" href="#home" aria-label="Apex Syndicate home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apex Syndicate logo">
+              <defs>
+                <linearGradient id="apexGlow" x1="15" y1="18" x2="105" y2="102" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#48D5FF"/>
+                  <stop offset="0.55" stop-color="#7B61FF"/>
+                  <stop offset="1" stop-color="#D857FF"/>
+                </linearGradient>
+              </defs>
+              <path d="M20 92L58 20L100 92" stroke="url(#apexGlow)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M41 61H79" stroke="white" stroke-opacity="0.92" stroke-width="8" stroke-linecap="round"/>
+              <path d="M53 81H89" stroke="url(#apexGlow)" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <strong>Apex Syndicate</strong>
+            <span>GT3 team</span>
+          </div>
+        </a>
+        <nav aria-label="Primary">
+          <a href="#home" data-nav="home" class="active">Home</a>
+          <a href="#bio" data-nav="bio">Bio</a>
+          <a href="#drivers" data-nav="drivers">Drivers</a>
+          <a href="#schedule" data-nav="schedule">Schedule</a>
+          <a href="#join" data-nav="join">Apply</a>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="home" class="page active" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="wide hero-grid">
+            <div>
+              <span class="eyebrow">iRacing endurance and GT3 roster</span>
+              <h1 id="home-title"><span class="rgb-text">Apex</span> Syndicate</h1>
+              <p class="lead">Built for clean stints, sharp setups, and a roster that wants to win the long game. Apex Syndicate is starting with James Vaughn and opening applications for disciplined GT3 drivers.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#join">Apply to race</a>
+                <a class="btn btn-secondary" href="#schedule">View GT3 schedule</a>
+              </div>
+            </div>
+            <aside class="panel hero-panel" aria-label="Team overview">
+              <h2>Launch spec</h2>
+              <ul class="hero-list">
+                <li><span>Base</span><strong>Apex Syndicate</strong></li>
+                <li><span>Discipline</span><strong>GT3 team racing</strong></li>
+                <li><span>Current driver</span><strong>James Vaughn</strong></li>
+                <li><span>Focus</span><strong>Endurance, sprint, consistency</strong></li>
+                <li><span>Recruiting</span><strong>Open applications now</strong></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <div class="container section">
+          <div class="section-head">
+            <div>
+              <div class="kicker">What this team is building</div>
+              <h2>Structured, fast, and ready to scale</h2>
+            </div>
+            <p>The first version of Apex Syndicate is lean on purpose: one committed driver, a clear GT3 focus, and a recruiting pipeline built to grow into a proper endurance roster.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Driver culture</h3>
+              <p>We value composure in traffic, consistent pace over hero laps, and teammates who communicate clearly in practice and race sessions.</p>
+            </article>
+            <article class="card">
+              <h3>Race prep</h3>
+              <p>Upcoming events, practice blocks, and targets stay visible so every driver knows what is next without digging through messages.</p>
+            </article>
+            <article class="card">
+              <h3>Recruitment</h3>
+              <p>The application flow is designed to filter for availability, GT3 discipline, and the attitude needed for team racing instead of solo queue habits.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="bio" class="page" aria-labelledby="bio-title">
+        <div class="container section">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Team bio</div>
+              <h2 id="bio-title">A new banner with a night-race identity</h2>
+            </div>
+            <p>Apex Syndicate is styled like a late-session pit lane: dark bodywork, RGB energy, and a professional edge that still feels aggressive.</p>
+          </div>
+          <div class="about-layout">
+            <article class="info-card">
+              <h3>Who we are</h3>
+              <p>Apex Syndicate is an iRacing team built around GT3 competition, long-run pace, and the kind of disciplined racecraft that pays off over a full event.</p>
+              <div class="pill-row">
+                <span class="pill">RGB identity</span>
+                <span class="pill">GT3 focus</span>
+                <span class="pill">Endurance ready</span>
+              </div>
+              <div class="fade-line"></div>
+              <h3>Mission</h3>
+              <p>Build a roster that can practice together, trust each other in traffic, and eventually field a polished team entry for big GT3 and endurance sessions.</p>
+            </article>
+            <div class="logo-lockup">
+              <div class="logo-stack">
+                <div class="brand-mark" style="width:110px;height:110px;padding:0.8rem;border-radius:28px;">
+                  <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apex Syndicate emblem">
+                    <defs>
+                      <linearGradient id="heroGlow" x1="15" y1="18" x2="105" y2="102" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#48D5FF"/>
+                        <stop offset="0.55" stop-color="#7B61FF"/>
+                        <stop offset="1" stop-color="#D857FF"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M20 92L58 20L100 92" stroke="url(#heroGlow)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M41 61H79" stroke="white" stroke-opacity="0.92" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M53 81H89" stroke="url(#heroGlow)" stroke-width="8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="wordmark rgb-text">Apex Syndicate</div>
+                <p style="text-align:center; max-width:28ch; color:var(--color-text-muted);">Clean angles, sharp pace, and a modern sim-racing look you can keep using for team liveries, Discord banners, and overlays.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="drivers" class="page" aria-labelledby="drivers-title">
+        <div class="container section">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Current roster</div>
+              <h2 id="drivers-title">Drivers and stats</h2>
+            </div>
+            <p>This page starts with your founding driver and is already structured so future teammates can be added without redesigning the site.</p>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="metric">01</div><h3>Active drivers</h3><p>Founding roster count for launch.</p></article>
+            <article class="stat-card"><div class="metric">GT3</div><h3>Primary class</h3><p>Focused car category for team growth.</p></article>
+            <article class="stat-card"><div class="metric">Open</div><h3>Recruitment</h3><p>Applications are live for new teammates.</p></article>
+            <article class="stat-card"><div class="metric">24H</div><h3>Long-run aim</h3><p>Built to scale into endurance events.</p></article>
+          </div>
+          <div class="fade-line"></div>
+          <article class="card driver-card">
+            <div class="driver-portrait" role="img" aria-label="Stylized racing portrait background for James Vaughn"></div>
+            <div class="driver-meta">
+              <div class="kicker">Founding driver</div>
+              <h3>James Vaughn</h3>
+              <p>Apex Syndicate begins with James Vaughn as the first rostered driver, setting the tone for pace, preparation, and how future teammates fit into the team.</p>
+              <dl>
+                <div><dt>Role</dt><dd>Founder / Driver</dd></div>
+                <div><dt>Series focus</dt><dd>GT3 team racing</dd></div>
+                <div><dt>Status</dt><dd>Active</dd></div>
+                <div><dt>Seat availability</dt><dd>Adding drivers</dd></div>
+              </dl>
+              <div class="pill-row">
+                <span class="pill">Consistent stints</span>
+                <span class="pill">Team communication</span>
+                <span class="pill">Endurance mindset</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="schedule" class="page" aria-labelledby="schedule-title">
+        <div class="container section">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Upcoming plan</div>
+              <h2 id="schedule-title">GT3 race schedule</h2>
+            </div>
+            <p>These cards are editable in one spot, so you can quickly replace dates, tracks, and notes whenever the official iRacing schedule updates.</p>
+          </div>
+          <div class="schedule-list">
+            <article class="schedule-card">
+              <div class="schedule-date"><span>May</span><strong>17</strong><span>2026</span></div>
+              <div>
+                <h3>Team practice and setup validation</h3>
+                <p>Internal session for race pace, fuel targets, and traffic drills before official weekend racing.</p>
+              </div>
+              <div class="status">Planned</div>
+            </article>
+            <article class="schedule-card">
+              <div class="schedule-date"><span>Jun</span><strong>07</strong><span>2026</span></div>
+              <div>
+                <h3>GT3 sprint week target</h3>
+                <p>Public race focus block with qualifying reps and post-race review notes for consistency gains.</p>
+              </div>
+              <div class="status">Open</div>
+            </article>
+            <article class="schedule-card">
+              <div class="schedule-date"><span>Jul</span><strong>26</strong><span>2026</span></div>
+              <div>
+                <h3>Endurance preparation cycle</h3>
+                <p>Driver intake window, team comms rehearsal, and longer stint preparation for big special-event racing.</p>
+              </div>
+              <div class="status">Recruiting</div>
+            </article>
+          </div>
+          <div class="fade-line"></div>
+          <div class="grid-2">
+            <article class="info-card">
+              <h3>Easy updates</h3>
+              <p>Each event is just a simple card in the HTML, which makes this cheaper and easier to maintain than a database-driven schedule.</p>
+            </article>
+            <article class="info-card">
+              <h3>Future upgrade path</h3>
+              <p>You can later swap this manual schedule for embedded data, but the launch version keeps everything simple enough to edit in GitHub.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="join" class="page" aria-labelledby="join-title">
+        <div class="container section">
+          <div class="section-head">
+            <div>
+              <div class="kicker">Recruitment</div>
+              <h2 id="join-title">Apply to join Apex Syndicate</h2>
+            </div>
+            <p>The form is built for quick applications now, and it can later be connected to Formspree, Basin, or a Google Form without redesigning the page.</p>
+          </div>
+          <form action="https://formspree.io/f/your-form-id" method="POST">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Real name</label>
+                <input id="name" name="name" type="text" placeholder="Driver name" required>
+              </div>
+              <div class="field">
+                <label for="iracing">iRacing name</label>
+                <input id="iracing" name="iracing_name" type="text" placeholder="Your iRacing profile name" required>
+              </div>
+              <div class="field">
+                <label for="irating">iRating</label>
+                <input id="irating" name="irating" type="text" placeholder="Example: 2400">
+              </div>
+              <div class="field">
+                <label for="license">License class</label>
+                <input id="license" name="license_class" type="text" placeholder="Example: A 3.4">
+              </div>
+              <div class="field">
+                <label for="timezone">Timezone</label>
+                <input id="timezone" name="timezone" type="text" placeholder="Example: Eastern">
+              </div>
+              <div class="field">
+                <label for="availability">Availability</label>
+                <input id="availability" name="availability" type="text" placeholder="Weeknights, weekends, endurance only...">
+              </div>
+              <div class="field full">
+                <label for="experience">GT3 and team-racing experience</label>
+                <textarea id="experience" name="experience" placeholder="Tell us about your pace, racecraft, comms, and what kind of team you want to join."></textarea>
+              </div>
+            </div>
+            <div class="hero-actions" style="margin-top: var(--space-5);">
+              <button class="btn btn-primary" type="submit">Send application</button>
+              <a class="btn btn-secondary" href="mailto:apexsyndicate@example.com">Use email instead</a>
+            </div>
+            <p class="form-note">Before going live, replace the placeholder Formspree action URL and contact email with your real form endpoint and inbox.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>Apex Syndicate — iRacing GT3 team site.</p>
+        <p>Built to be edited fast, published free, and expanded as the roster grows.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', mode);
+      function icon(theme){
+        return theme === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      }
+      toggle.innerHTML = icon(mode);
+      toggle.addEventListener('click', function(){
+        mode = mode === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', mode);
+        toggle.innerHTML = icon(mode);
+      });
+
+      const pages = document.querySelectorAll('.page');
+      const navLinks = document.querySelectorAll('[data-nav]');
+      const body = document.body;
+      function showPage(hash){
+        const target = (hash || '#home').replace('#','');
+        const page = document.getElementById(target) ? target : 'home';
+        body.setAttribute('data-page', page);
+        pages.forEach(section => section.classList.toggle('active', section.id === page));
+        navLinks.forEach(link => link.classList.toggle('active', link.dataset.nav === page));
+        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      }
+      window.addEventListener('hashchange', () => showPage(location.hash));
+      showPage(location.hash);
+
+      const slides = Array.from(document.querySelectorAll('.slideshow-slide'));
+      let index = 0;
+      setInterval(() => {
+        slides[index].classList.remove('is-active');
+        index = (index + 1) % slides.length;
+        slides[index].classList.add('is-active');
+      }, 4200);
+    })();
+  </script>
+</body>
+</html>
